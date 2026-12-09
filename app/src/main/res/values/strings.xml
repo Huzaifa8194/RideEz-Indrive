@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ride Ez</string>
+    <string name="service_label">Ride Ez watcher</string>
+    <string name="tile_label">Ride Ez</string>
+    <string name="service_description">Watches the InDrive driver request list and taps rides whose address contains your keywords (e.g. Wah Cantt), then optionally presses Accept.</string>
+</resources>

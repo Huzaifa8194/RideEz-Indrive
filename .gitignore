@@ -1,0 +1,23 @@
+# Gradle / build output
+.gradle/
+build/
+app/build/
+local.properties
+
+# IDE
+*.iml
+.idea/
+.vscode/
+
+# Signing keys: never commit
+keystore/
+*.keystore
+*.jks
+
+# Release binaries go to GitHub Releases, not git
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

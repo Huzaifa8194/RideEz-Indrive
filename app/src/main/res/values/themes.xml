@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tarmac">#FF141516</color>
+    <color name="lane">#FFF5B700</color>
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/tarmac</item>
+        <item name="android:statusBarColor">@color/tarmac</item>
+        <item name="android:navigationBarColor">@color/tarmac</item>
+        <item name="android:colorAccent">@color/lane</item>
+        <item name="android:textCursorDrawable">@null</item>
+    </style>
+</resources>

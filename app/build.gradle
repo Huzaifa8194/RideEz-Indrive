@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.rideez.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.rideez.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 6
+        versionName '2.4'
+    }
+
+    // One fixed key for every build, so a new APK always installs as an update over the old
+    // one. Never change it. The keystore is kept out of git; without it, builds fall back to
+    // the default debug key (fine for local testing, but won't update an existing install).
+    def releaseKeystore = rootProject.file('keystore/rideez.keystore')
+    signingConfigs {
+        rideez {
+            storeFile releaseKeystore
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig releaseKeystore.exists() ? signingConfigs.rideez : signingConfigs.debug
+        }
+        debug {
+            if (releaseKeystore.exists()) signingConfig signingConfigs.rideez
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
